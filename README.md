@@ -75,8 +75,8 @@ Opening `dist/index.html` over `file://` may be blocked by browser security poli
 ## 3. Quick Start
 
 ```bash
-# 1. Enter the project
-cd zhishi-app
+# 1. Enter the app project
+cd zhiapp
 
 # 2. Install dependencies (first time only)
 npm install
@@ -114,53 +114,58 @@ npm run preview
 ## 4. Project Structure
 
 ```
-zhishi-app/
-├─ index.html                    # Main app entry (the app itself)
-├─ admin.html                    # Admin back-office entry (separate Vite entry)
-├─ vite.config.js                # Two entries (main + admin)
-├─ vite.dist.config.js           # Portable build (main only → release/dist)
-├─ capacitor.config.ts           # Capacitor config (appId / name / splash / orientation notes)
-├─ package.json
+ZhiShi/
 ├─ README.md                     # English docs (shown by default on GitHub)
 ├─ README.zh-CN.md               # Chinese docs
-├─ README-便携版.md              # Portable EXE docs (Chinese)
-├─ manage_shop.py                # Shop data tool (tkinter, rewrites src/lib/skins.js)
-├─ manage_admin.py               # Achievements & export-style parser/generator (library + self-test, no server)
-├─ shop_admin_server.py          # Admin launcher (vite dev + local API on 8700 + opens admin.html)
-├─ resources/                    # App icon / splash source images (icon.png 1024², splash.png 2732²)
-│  └─ README.md
-├─ android/                      # Native Android project (created by npx cap add android)
-├─ public/
-│  ├─ audio/                     # Generic cue-sound folder
-│  │  ├─ manifest.json           # File registry (read by the app at runtime)
-│  │  ├─ README.md
-│  │  ├─ *.wav                   # Placeholder tones (npm run gen:audio)
-│  │  └─ kaoshi/                 # The "exam column" real audio (referenced by EXAM_SOUNDS)
-│  ├─ img/                       # Icons, avatar frames, badges, noise, moods, nav icons
-│  └─ favicon.png / favicon.svg
-├─ scripts/
-│  ├─ generate-placeholder-audio.mjs
-│  ├─ generate-android-res.ps1   # Builds Android icons/splash with System.Drawing
-│  └─ portable_server.py         # Local static server for the portable EXE (127.0.0.1 only)
-├─ release/                      # Portable artifacts (release/dist + 知时-便携版.exe)
-└─ src/
-   ├─ main.js / App.vue / router.js / ui.js / uiUnlocks.js / config.js / utils.js
-   ├─ styles/main.css            # Global design tokens (:root) + component styles
-   ├─ lib/
-   │  ├─ skins.js                # Shop catalog (8 categories) — rewritten by the back office
-   │  ├─ achievements.js         # 20 badge definitions and conditions — rewritten by the back office
-   │  ├─ exportStyle.js          # Achievement-card style — rewritten by the back office
-   │  ├─ exportImage.js          # Draws and exports the achievement card on a Canvas
-   │  ├─ backup.js               # Backup export / import restore
-   │  ├─ focus.js                # Writes focus records + broadcasts badge evaluation
-   │  └─ celebrate.js            # GSAP celebration particles / rings
-   ├─ store/  (state.js / media.js / dev.js)
-   ├─ audio/  (engine.js / noise.js / manifest.js)
-   ├─ composables/ (useNow.js / useMotion.js)
-   ├─ components/                # Shared components + clock/ and profile/ subfolders
-   ├─ admin/                     # Admin back office (entry: admin.html)
-   └─ views/                     # HomeView / ExamCenterView / ExamEditView / ExamRunView
+├─ ACCESSIBILITY.md / CODE_OF_CONDUCT.md / CONTRIBUTING.md / SECURITY.md
+├─ LICENSE
+├─ .gitignore                    # excludes node_modules, dist/, release/, APK/EXE, Android build output, __pycache__, .idea
+└─ zhiapp/                       # App project root — run npm / Vite / Capacitor commands from here
+   ├─ index.html                 # Main app entry (the app itself)
+   ├─ admin.html                 # Admin back-office entry (separate Vite entry)
+   ├─ vite.config.js             # Two entries (main + admin)
+   ├─ vite.dist.config.js        # Portable build (main only → release/dist)
+   ├─ capacitor.config.ts        # Capacitor config (appId / name / splash / orientation notes)
+   ├─ package.json
+   ├─ manage_shop.py             # Shop data tool (tkinter, rewrites src/lib/skins.js)
+   ├─ manage_admin.py            # Achievements & export-style parser/generator (library + self-test, no server)
+   ├─ shop_admin_server.py       # Admin launcher (vite dev + local API on 8700 + opens admin.html)
+   ├─ resources/                 # App icon / splash source images (icon.png 1024², splash.png 2732²)
+   │  └─ README.md
+   ├─ android/                   # Native Android project (created by npx cap add android)
+   ├─ public/
+   │  ├─ audio/                  # Generic cue-sound folder
+   │  │  ├─ manifest.json        # File registry (read by the app at runtime)
+   │  │  ├─ README.md
+   │  │  ├─ *.wav                # Placeholder tones (npm run gen:audio)
+   │  │  └─ kaoshi/              # The "exam column" real audio (referenced by EXAM_SOUNDS)
+   │  ├─ img/                    # Icons, avatar frames, badges, noise, moods, nav icons
+   │  └─ favicon.png / favicon.svg
+   ├─ scripts/
+   │  ├─ generate-placeholder-audio.mjs
+   │  ├─ generate-android-res.ps1 # Builds Android icons/splash with System.Drawing
+   │  └─ portable_server.py      # Local static server for the portable EXE (127.0.0.1 only)
+   └─ src/
+      ├─ main.js / App.vue / router.js / ui.js / uiUnlocks.js / config.js / utils.js
+      ├─ styles/main.css         # Global design tokens (:root) + component styles
+      ├─ lib/
+      │  ├─ skins.js             # Shop catalog (8 categories) — rewritten by the back office
+      │  ├─ achievements.js      # 20 badge definitions and conditions — rewritten by the back office
+      │  ├─ exportStyle.js       # Achievement-card style — rewritten by the back office
+      │  ├─ exportImage.js       # Draws and exports the achievement card on a Canvas
+      │  ├─ backup.js            # Backup export / import restore
+      │  ├─ focus.js             # Writes focus records + broadcasts badge evaluation
+      │  └─ celebrate.js         # GSAP celebration particles / rings
+      ├─ store/  (state.js / media.js / dev.js)
+      ├─ audio/  (engine.js / noise.js / manifest.js)
+      ├─ composables/ (useNow.js / useMotion.js)
+      ├─ components/             # Shared components + clock/ and profile/ subfolders
+      ├─ admin/                  # Admin back office (entry: admin.html)
+      └─ views/                  # HomeView / ExamCenterView / ExamEditView / ExamRunView
                                  # ClockView / PlansView / ShopView / ProfileView
+
+Build-generated, git-ignored: zhiapp/dist/, zhiapp/release/, zhiapp/android/app/build/,
+zhiapp/android/app/src/main/assets/public/, *.apk
 ```
 
 ---
@@ -548,9 +553,9 @@ npm run build:portable        # (1) rebuild the pure frontend into release/dist 
   --add-data "release\dist;dist" scripts\portable_server.py
 ```
 
-The artifact lands in `release\` (the repo already ships `release/知时-便携版.exe`, ~34MB, built with Python 3.9 + PyInstaller 6.22).
+The artifact lands in `release\` — build artifacts are git-ignored and are **not** committed to the repository, so run the two commands above to produce `知时-便携版.exe` locally (~34MB, built with Python 3.9 + PyInstaller 6.22).
 
-> **Note**: the `打包即用版.bat` mentioned in `README-便携版.md` is **not currently in the repository** — use the two commands above, or add your own batch file. When frozen, `portable_server.py` reads its assets from `sys._MEIPASS/dist` (and from `../release/dist` when run from source), so the `--add-data` destination directory must be named `dist`.
+> **Note**: the repository ships **no separate portable-EXE README or `打包即用版.bat`** — use the two commands above, or add your own batch file. When frozen, `portable_server.py` reads its assets from `sys._MEIPASS/dist` (and from `../release/dist` when run from source), so the `--add-data` destination directory must be named `dist`.
 > Packaging for the first time needs a `.venv` Python virtualenv with PyInstaller installed; if you do not have one, run `python -m venv .venv` and then `pip install pyinstaller`.
 
 ---
@@ -611,7 +616,7 @@ Boundaries worth knowing about the current implementation (none of them break no
 - **The admin "stop" button**: for listening audio it actually restarts from the beginning (it calls `stop()` immediately followed by `play()`).
 - **Icon fallback**: an icon name missing from `Icon.vue` silently renders the `info` glyph (for example `bell` and `audio` are currently undefined).
 - **No media size limits**: there is no quota check or compression in IndexedDB, and a backup converts every media file to base64, so the file can grow large.
-- **The repository is not a git repo yet**: there is no `.git` at the project root, and the root `.gitignore` only ignores `node_modules/ dist/ *.local` — it does **not** ignore `.venv/`, `__pycache__/`, `release/`, `android/build/`, `android/app/build/` or `android/app/src/main/assets/public/`. Add those before pushing to GitHub, and consider adding a LICENSE.
+- **The repository is hosted on GitHub** ([Rainycrew/ZhiShi](https://github.com/Rainycrew/ZhiShi)): the root `.gitignore` excludes `node_modules/`, `dist/`, `release/`, `build/`, `*.apk`/`*.aab`/`*.exe`/`*.zip`, `.gradle/`, `local.properties`, `capacitor-cordova-android-plugins/`, `android/app/src/main/assets/public/`, `__pycache__/`, `.idea/` and `*.log` — build artifacts and installers are therefore not committed, and `LICENSE` is included.
 - **Release builds lack signing material**: see [section 12](#12-building-an-android-apk).
 
 ---
@@ -621,8 +626,7 @@ Boundaries worth knowing about the current implementation (none of them break no
 | File | Contents |
 | --- | --- |
 | [README.zh-CN.md](README.zh-CN.md) | Chinese documentation |
-| [README-便携版.md](README-便携版.md) | Portable EXE usage and packaging guide (Chinese) |
-| [resources/README.md](resources/README.md) | App icon and splash source images |
-| [public/audio/README.md](public/audio/README.md) | Audio folder and manifest guide |
+| [zhiapp/resources/README.md](zhiapp/resources/README.md) | App icon and splash source images |
+| [zhiapp/public/audio/README.md](zhiapp/public/audio/README.md) | Audio folder and manifest guide |
 
 **Contact**: `rainycrew@qq.com`

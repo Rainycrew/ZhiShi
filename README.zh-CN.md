@@ -75,8 +75,8 @@
 ## 三、快速开始
 
 ```bash
-# 1. 进入项目
-cd zhishi-app
+# 1. 进入应用工程
+cd zhiapp
 
 # 2. 安装依赖（仅首次）
 npm install
@@ -114,53 +114,57 @@ npm run preview
 ## 四、目录结构
 
 ```
-zhishi-app/
-├─ index.html                    # 主应用入口（App 本体）
-├─ admin.html                    # 管理后台入口（独立 Vite 入口）
-├─ vite.config.js                # 双入口构建（main + admin）
-├─ vite.dist.config.js           # 便携版构建（仅 main，输出 release/dist）
-├─ capacitor.config.ts           # Capacitor 配置（appId / 名称 / 启动页 / 横屏说明）
-├─ package.json
+ZhiShi/
 ├─ README.md                     # 英文说明（GitHub 默认显示）
 ├─ README.zh-CN.md               # 中文说明（本文件）
-├─ README-便携版.md              # 便携版 exe 说明
-├─ manage_shop.py                # 商城数据管理工具（tkinter，改写 src/lib/skins.js）
-├─ manage_admin.py               # 勋章 & 导出样式的解析/生成（库 + 自测，无服务）
-├─ shop_admin_server.py          # 管理后台启动器（vite dev + 本地 API 8700 + 打开 admin.html）
-├─ resources/                    # App 图标 / 启动页源图（icon.png 1024²、splash.png 2732²）
-│  └─ README.md
-├─ android/                      # Android 原生工程（npx cap add android 生成）
-├─ public/
-│  ├─ audio/                     # 通用提示音文件夹
-│  │  ├─ manifest.json           # 文件登记表（App 运行时读取）
-│  │  ├─ README.md
-│  │  ├─ *.wav                   # 占位音（npm run gen:audio 生成）
-│  │  └─ kaoshi/                 # 「考试专栏」真实音频（config.js 的 EXAM_SOUNDS 引用）
-│  ├─ img/                       # 图标、头像框、标识、白噪音、心情、导航图标
-│  └─ favicon.png / favicon.svg
-├─ scripts/
-│  ├─ generate-placeholder-audio.mjs
-│  ├─ generate-android-res.ps1   # System.Drawing 生成 Android 图标/启动页
-│  └─ portable_server.py         # 便携版 exe 的本地静态服务器（仅监听 127.0.0.1）
-├─ release/                      # 便携版产物（release/dist + 知时-便携版.exe）
-└─ src/
-   ├─ main.js / App.vue / router.js / ui.js / uiUnlocks.js / config.js / utils.js
-   ├─ styles/main.css            # 全局设计令牌（:root）+ 组件样式
-   ├─ lib/
-   │  ├─ skins.js                # 商城 8 类商品数据 —— 由后台改写
-   │  ├─ achievements.js         # 20 枚勋章定义与判定 —— 由后台改写
-   │  ├─ exportStyle.js          # 成就卡导出样式 —— 由后台改写
-   │  ├─ exportImage.js          # Canvas 绘制并导出成就卡
-   │  ├─ backup.js               # 备份导出 / 导入恢复
-   │  ├─ focus.js                # 专注记录写入 + 勋章判定广播
-   │  └─ celebrate.js            # GSAP 庆祝粒子 / 光环
-   ├─ store/  (state.js / media.js / dev.js)
-   ├─ audio/  (engine.js / noise.js / manifest.js)
-   ├─ composables/ (useNow.js / useMotion.js)
-   ├─ components/                # 通用组件 + clock/ 与 profile/ 子目录
-   ├─ admin/                     # 管理后台（入口 admin.html）
-   └─ views/                     # HomeView / ExamCenterView / ExamEditView / ExamRunView
+├─ ACCESSIBILITY.md / CODE_OF_CONDUCT.md / CONTRIBUTING.md / SECURITY.md
+├─ LICENSE
+├─ .gitignore                    # 忽略 node_modules、dist/、release/、APK/EXE、Android 构建产物、__pycache__、.idea
+└─ zhiapp/                       # 应用工程根目录 —— npm / Vite / Capacitor 命令都在此目录执行
+   ├─ index.html                 # 主应用入口（App 本体）
+   ├─ admin.html                 # 管理后台入口（独立 Vite 入口）
+   ├─ vite.config.js             # 双入口构建（main + admin）
+   ├─ vite.dist.config.js        # 便携版构建（仅 main，输出 release/dist）
+   ├─ capacitor.config.ts        # Capacitor 配置（appId / 名称 / 启动页 / 横屏说明）
+   ├─ package.json
+   ├─ manage_shop.py             # 商城数据管理工具（tkinter，改写 src/lib/skins.js）
+   ├─ manage_admin.py            # 勋章 & 导出样式的解析/生成（库 + 自测，无服务）
+   ├─ shop_admin_server.py       # 管理后台启动器（vite dev + 本地 API 8700 + 打开 admin.html）
+   ├─ resources/                 # App 图标 / 启动页源图（icon.png 1024²、splash.png 2732²）
+   │  └─ README.md
+   ├─ android/                   # Android 原生工程（npx cap add android 生成）
+   ├─ public/
+   │  ├─ audio/                  # 通用提示音文件夹
+   │  │  ├─ manifest.json        # 文件登记表（App 运行时读取）
+   │  │  ├─ README.md
+   │  │  ├─ *.wav                # 占位音（npm run gen:audio 生成）
+   │  │  └─ kaoshi/              # 「考试专栏」真实音频（config.js 的 EXAM_SOUNDS 引用）
+   │  ├─ img/                    # 图标、头像框、标识、白噪音、心情、导航图标
+   │  └─ favicon.png / favicon.svg
+   ├─ scripts/
+   │  ├─ generate-placeholder-audio.mjs
+   │  ├─ generate-android-res.ps1 # System.Drawing 生成 Android 图标/启动页
+   │  └─ portable_server.py      # 便携版 exe 的本地静态服务器（仅监听 127.0.0.1）
+   └─ src/
+      ├─ main.js / App.vue / router.js / ui.js / uiUnlocks.js / config.js / utils.js
+      ├─ styles/main.css         # 全局设计令牌（:root）+ 组件样式
+      ├─ lib/
+      │  ├─ skins.js             # 商城 8 类商品数据 —— 由后台改写
+      │  ├─ achievements.js      # 20 枚勋章定义与判定 —— 由后台改写
+      │  ├─ exportStyle.js       # 成就卡导出样式 —— 由后台改写
+      │  ├─ exportImage.js       # Canvas 绘制并导出成就卡
+      │  ├─ backup.js            # 备份导出 / 导入恢复
+      │  ├─ focus.js             # 专注记录写入 + 勋章判定广播
+      │  └─ celebrate.js         # GSAP 庆祝粒子 / 光环
+      ├─ store/  (state.js / media.js / dev.js)
+      ├─ audio/  (engine.js / noise.js / manifest.js)
+      ├─ composables/ (useNow.js / useMotion.js)
+      ├─ components/             # 通用组件 + clock/ 与 profile/ 子目录
+      ├─ admin/                  # 管理后台（入口 admin.html）
+      └─ views/                  # HomeView / ExamCenterView / ExamEditView / ExamRunView
                                  # ClockView / PlansView / ShopView / ProfileView
+
+构建时生成、已被 .gitignore 忽略：zhiapp/dist/、zhiapp/release/、zhiapp/android/app/build/、zhiapp/android/app/src/main/assets/public/、*.apk
 ```
 
 ---
@@ -545,9 +549,9 @@ npm run build:portable        # ① 只重建纯前端到 release/dist（不含�
   --add-data "release\dist;dist" scripts\portable_server.py
 ```
 
-产物在 `release\`（当前仓库中已有 `release/知时-便携版.exe`，约 34MB，Python 3.9 + PyInstaller 6.22 打包）。
+产物在 `release\` —— 构建产物已被 `.gitignore` 忽略，**不随仓库提交**，请按上面两条命令在本地生成 `知时-便携版.exe`（约 34MB，Python 3.9 + PyInstaller 6.22 打包）。
 
-> **注意**：`README-便携版.md` 里提到的 `打包即用版.bat` **目前不在仓库中**，请按上面两条命令手动打包，或自行补一个 bat。`portable_server.py` 在打包后会从 `sys._MEIPASS/dist` 读取资源（源目录运行时读 `../release/dist`），所以 `--add-data` 的目标目录必须叫 `dist`。
+> **注意**：仓库中**不含便携版专用说明文档和 `打包即用版.bat`**，请按上面两条命令手动打包，或自行补一个 bat。`portable_server.py` 在打包后会从 `sys._MEIPASS/dist` 读取资源（源目录运行时读 `../release/dist`），所以 `--add-data` 的目标目录必须叫 `dist`。
 > 首次打包需要 `.venv`（Python 虚拟环境）且已安装 PyInstaller；若没有，先 `python -m venv .venv` 再 `pip install pyinstaller`。
 
 ---
@@ -608,7 +612,7 @@ npm run build:portable        # ① 只重建纯前端到 release/dist（不含�
 - **"全部停止"以外的音频停止**：exam run 的管理员"停止"按钮实际行为是回到开头继续播放（`stop()` 后紧跟 `play()`）。
 - **图标回退**：`Icon.vue` 中不存在的图标名会静默显示为 `info` 图标（例如 `bell`、`audio` 两个名字目前就未定义）。
 - **无媒体体积限制**：IndexedDB 里没有配额检查或压缩，备份文件会把所有媒体转成 base64，体积可能较大。
-- **仓库未初始化 git**：项目根目录当前没有 `.git`，根 `.gitignore` 只忽略了 `node_modules/ dist/ *.local` —— **未忽略 `.venv/`、`__pycache__/`、`release/`、`android/build/`、`android/app/build/`、`android/app/src/main/assets/public/`**。若要推送到 GitHub，建议先补齐这些忽略项，并考虑加上 LICENSE。
+- **仓库已托管在 GitHub**（[Rainycrew/ZhiShi](https://github.com/Rainycrew/ZhiShi)）：根 `.gitignore` 已忽略 `node_modules/`、`dist/`、`release/`、`build/`、`*.apk`/`*.aab`/`*.exe`/`*.zip`、`.gradle/`、`local.properties`、`capacitor-cordova-android-plugins/`、`android/app/src/main/assets/public/`、`__pycache__/`、`.idea/` 与 `*.log`；构建产物和安装包因此不随仓库提交，仓库中已包含 `LICENSE`。
 - **发布包缺少签名材料**：见[第十二节](#十二打包成-android-apk)。
 
 ---
@@ -618,8 +622,7 @@ npm run build:portable        # ① 只重建纯前端到 release/dist（不含�
 | 文件 | 内容 |
 | --- | --- |
 | [README.md](README.md) | 英文说明（GitHub 默认显示） |
-| [README-便携版.md](README-便携版.md) | 便携版 exe 的使用与打包说明 |
-| [resources/README.md](resources/README.md) | App 图标与启动页源图说明 |
-| [public/audio/README.md](public/audio/README.md) | 音频文件夹与 manifest 说明 |
+| [resources/README.md](zhiapp/resources/README.md) | App 图标与启动页源图说明 |
+| [public/audio/README.md](zhiapp/public/audio/README.md) | 音频文件夹与 manifest 说明 |
 
 **联系方式**：`rainycrew@qq.com`
