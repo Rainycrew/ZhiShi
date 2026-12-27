@@ -7,15 +7,31 @@
 ![Capacitor](https://img.shields.io/badge/Capacitor-6-119eff?logo=capacitor&logoColor=white)
 ![后端](https://img.shields.io/badge/后端-无-22604f)
 ![离线](https://img.shields.io/badge/离线可用-是-f2bf1e)
+[![MIT 许可](https://img.shields.io/badge/许可-MIT-yellow.svg)](LICENSE)
+[![最新版本](https://img.shields.io/github/v/release/Rainycrew/ZhiShi?display_name=tag)](https://github.com/Rainycrew/ZhiShi/releases)
+[![在线试玩](https://img.shields.io/badge/演示-GitHub%20Pages-2f6f59)](https://rainycrew.github.io/ZhiShi/)
 
 > **纯本地、无后端的 Vue 3 平板应用**：考试广播系统 + 时钟工作台（翻页钟 / 正计时 / 倒计时 / 番茄钟 / 白噪音）+ 计划打卡与勋章 + 个人档案（证书 / 奖状 / 心情日记 / 数据备份）。
 >
 > 适配**平板横屏 / 手机竖屏 / 桌面宽屏**；**不需要服务器、不需要登录、不联网、不上传任何数据**，所有内容保存在本机浏览器（localStorage + IndexedDB）。
 
+**在线试玩：** <https://rainycrew.github.io/ZhiShi/> — 纯前端运行，数据只保存在你自己的浏览器里。
+
+---
+
+## 界面预览
+
+| 首页 | 时钟工作台 |
+| --- | --- |
+| ![首页](docs/screenshots/zhishi-home.png) | ![翻页时钟](docs/screenshots/zhishi-clock.png) |
+| **考试中心** | **积分商城** |
+| ![考试模板](docs/screenshots/zhishi-exam.png) | ![积分商城与自定义皮肤](docs/screenshots/zhishi-shop.png) |
+
 ---
 
 ## 目录
 
+- [界面预览](#界面预览)
 - [一、功能总览](#一功能总览)
 - [二、技术栈与环境要求](#二技术栈与环境要求)
 - [三、快速开始](#三快速开始)

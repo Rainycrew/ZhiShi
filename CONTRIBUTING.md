@@ -1,6 +1,6 @@
-# Contributing to ZhiSh
+# Contributing to ZhiShi
 
-Thank you for considering contributing to ZhiSh. Whether you are reporting a problem, suggesting an improvement, or submitting code, your participation matters.
+Thank you for considering contributing to ZhiShi. Whether you are reporting a problem, suggesting an improvement, or submitting code, your participation matters.
 
 Before you get started, please read this guide. It explains how to report issues, how to submit code, and what we expect in terms of code style and commit messages.
 
@@ -14,7 +14,7 @@ The full text is available in [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
 
 ### Reporting Issues
 
-If you find a bug or want to report a barrier, please first check the [Issues](https://github.com/Rainycrew/ZhiSh/issues) to see whether the same problem has already been reported.
+If you find a bug or want to report a barrier, please first check the [Issues](https://github.com/Rainycrew/ZhiShi/issues) to see whether the same problem has already been reported.
 
 When opening a new issue, please include as much of the following as possible:
 
@@ -22,10 +22,10 @@ When opening a new issue, please include as much of the following as possible:
 - A brief description of the problem or barrier
 - Steps to reproduce
 - Expected behavior vs. actual behavior
-- Your environment information (operating system, browser/runtime, ZhiSh version)
+- Your environment information (operating system, browser/runtime, ZhiShi version)
 - Screenshots or logs, if applicable (optional)
 
-If you are reporting an accessibility-related barrier, you may also refer to the reporting process described in the [Accessibility document](./Accessibility.md).
+If you are reporting an accessibility-related barrier, you may also refer to the reporting process described in the [Accessibility document](./ACCESSIBILITY.md).
 
 ### Suggesting Features or Improvements
 
@@ -48,7 +48,7 @@ We use the standard Fork + Pull Request workflow:
 
 ## Development Environment and Running the Project
 
-ZhiSh is built with **Vue**. The current official releases support **Android** and **Windows x64**.
+ZhiShi is built with **Vue**. The current official releases support **Android** and **Windows x64**.
 
 If you want to run or develop from source, you will need a suitable environment. Please refer to the project documentation in the repository for installation and startup instructions. If you are only working on documentation, translation, or accessibility-related improvements, a full build environment is usually not required.
 

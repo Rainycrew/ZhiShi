@@ -1,0 +1,55 @@
+name: "🐛 Bug report / 问题反馈"
+description: Report something that is not working as expected. / 报告异常或错误。
+title: "[Bug] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你帮助改进这个项目！请先搜索已有 Issue，避免重复提交。
+        Thanks for helping improve this project — please search existing issues first.
+
+        ⚠️ 请勿粘贴密码、Token、SMTP/API Key、私钥、真实用户数据或未打码截图。
+        Do not include passwords, tokens, private keys, personal data or unmasked screenshots.
+  - type: textarea
+    id: description
+    attributes:
+      label: 发生了什么 / What happened
+      description: 请简洁清晰地描述问题。 / Describe the problem clearly and concisely.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+        预期结果 Expected: ...
+        实际结果 Actual: ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境 / Environment
+      description: 操作系统、浏览器、运行方式、版本号或提交哈希。 / OS, browser, runtime/version or commit SHA.
+      placeholder: "例如 / e.g.: Windows 11 · Chrome 137 · v1.0.0 / commit abc1234"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 日志或截图 / Logs or screenshots
+      description: 可选。请先移除任何敏感信息。 / Optional. Redact sensitive details first.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 检查清单 / Checklist
+      options:
+        - label: 我已经搜索过已有 Issue，未发现重复。/ I searched existing issues and found no duplicate.
+          required: true
+        - label: 本报告不包含密钥、Token 或真实个人数据。/ This report contains no secrets, tokens or real personal data.
+          required: true

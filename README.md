@@ -7,15 +7,31 @@
 ![Capacitor](https://img.shields.io/badge/Capacitor-6-119eff?logo=capacitor&logoColor=white)
 ![Backend](https://img.shields.io/badge/backend-none-22604f)
 ![Offline](https://img.shields.io/badge/offline--first-yes-f2bf1e)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/Rainycrew/ZhiShi?display_name=tag)](https://github.com/Rainycrew/ZhiShi/releases)
+[![Live demo](https://img.shields.io/badge/demo-GitHub%20Pages-2f6f59)](https://rainycrew.github.io/ZhiShi/)
 
 > **A fully local, backend-free Vue 3 tablet app**: an exam broadcast system + a clock workstation (flip clock / stopwatch / countdown / Pomodoro / white noise) + study plans, check-ins and badges + a personal archive (certificates, awards, mood diary, data backup).
 >
 > Built for **tablet landscape, phone portrait and desktop widescreen**. **No server, no login, no network, no data ever leaves the device** — everything is stored in the local browser (localStorage + IndexedDB).
 
+**Live web demo:** <https://rainycrew.github.io/ZhiShi/> — try it in your browser; all demo data stays in your own browser.
+
+---
+
+## Screenshots
+
+| Home | Clock workstation |
+| --- | --- |
+| ![ZhiShi home](docs/screenshots/zhishi-home.png) | ![Flip-clock workstation](docs/screenshots/zhishi-clock.png) |
+| **Exam centre** | **Points shop** |
+| ![Exam templates](docs/screenshots/zhishi-exam.png) | ![Points shop and customisation](docs/screenshots/zhishi-shop.png) |
+
 ---
 
 ## Table of Contents
 
+- [Screenshots](#screenshots)
 - [1. Features at a Glance](#1-features-at-a-glance)
 - [2. Tech Stack & Requirements](#2-tech-stack--requirements)
 - [3. Quick Start](#3-quick-start)

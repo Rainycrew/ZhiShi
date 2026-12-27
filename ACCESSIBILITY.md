@@ -1,6 +1,6 @@
 # Accessibility
 
-ZhiSh aims to be usable by everyone, including people who use keyboards, screen readers, magnification, voice input, or other assistive technology. Accessibility is part of product quality, not an afterthought.
+ZhiShi aims to be usable by everyone, including people who use keyboards, screen readers, magnification, voice input, or other assistive technology. Accessibility is part of product quality, not an afterthought.
 
 This is an open-source project, and our accessibility work is ongoing. We do not claim full conformance with any standard unless we have completed a formal evaluation and published its scope, date, method, and evaluator.
 
@@ -17,7 +17,7 @@ We use **WCAG 2.2 AA** as an aspirational target. This is **a goal, not a verifi
 
 ## Language and localization
 
-ZhiSh is developed with **Chinese as the primary language**. The user interface is currently **Chinese-only**.
+ZhiShi is developed with **Chinese as the primary language**. The user interface is currently **Chinese-only**.
 
 Other languages are **not officially maintained**. If you need a non-Chinese interface, you will need to make secondary modifications or provide your own translation/localization. We do not currently provide official translations and cannot guarantee that non-Chinese interfaces work correctly or are fully accessible.
 
@@ -37,7 +37,7 @@ We do **not currently have mandatory CI accessibility checks**. Do not assume ac
 
 The most direct way to report a barrier is to **open a GitHub issue**:
 
-https://github.com/Rainycrew/ZhiSh/issues
+https://github.com/Rainycrew/ZhiShi/issues
 
 Please include, where possible:
 
@@ -47,7 +47,7 @@ Please include, where possible:
 - Your browser and operating system, if relevant
 - Any assistive technology you used (optional, for example screen reader name and version)
 
-**You do not need to disclose a disability or provide medical information.** Screenshots or recordings are optional, not required. If you cannot use GitHub, you can contact the maintainers at {{backup contact, e.g. email}}.
+**You do not need to disclose a disability or provide medical information.** Screenshots or recordings are optional, not required. If you cannot use GitHub, you can contact the maintainer through the contact options at <https://github.com/Rainycrew>.
 
 ### How we respond
 
@@ -81,7 +81,7 @@ If you encounter a specific barrier, please report it using the process above. W
 The following environments have **not been formally verified** and are listed only based on development and usage so far:
 
 - **Official distribution**: Android and Windows x64. These are the official binary release targets currently provided.
-- **Source-based usage**: ZhiSh is built with Vue. The source code can be run on Windows, macOS, Linux, and other platforms with a suitable environment, but this is not an official binary distribution and has not been formally verified.
+- **Source-based usage**: ZhiShi is built with Vue. The source code can be run on Windows, macOS, Linux, and other platforms with a suitable environment, but this is not an official binary distribution and has not been formally verified.
 - **Browsers** (when running from source): recent desktop versions of Chrome, Edge, Firefox, and Safari. These have not been formally tested.
 - **Operating systems**: Android and Windows x64 for official releases; macOS, Linux, and other platforms may be possible via source-based usage, but are not officially verified.
 - **Input methods**: keyboard and mouse; touch and voice input are **untested**.
@@ -92,4 +92,4 @@ The following environments have **not been formally verified** and are listed on
 
 ## Feedback and improvements
 
-If you have suggestions for improving this statement or ZhiSh’s accessibility practices, please **open an issue** or start a discussion if Discussions are enabled. If you are reporting an actual barrier, please use the reporting process above.
+If you have suggestions for improving this statement or ZhiShi’s accessibility practices, please **open an issue** or start a discussion if Discussions are enabled. If you are reporting an actual barrier, please use the reporting process above.
